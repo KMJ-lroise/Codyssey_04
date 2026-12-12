@@ -1,7 +1,7 @@
 # Creative Portfolio
 
 순수 HTML, CSS, JavaScript로 만드는 크리에이터 포트폴리오입니다.
-현재는 프로젝트 제목과 파일 연결만 갖춘 초기 단계입니다.
+여섯 영역의 HTML 구조를 작성했습니다. 테마, 애니메이션, API 연동과 폼 검증은 구현 예정입니다.
 
 ## Windows에서 실행하기
 
