@@ -13,24 +13,28 @@
   <a href="#main">본문 바로가기</a>
   <header>
     <nav aria-label="주요 메뉴">
-      <a href="#hero" aria-label="KMJ 홈">KMJ</a>
+      <a href="#hero" aria-label="KMJ 홈"><svg viewBox="0 0 240 120" width="120" height="60" aria-hidden="true"><use href="#mark"/></svg></a>
       <button type="button" id="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>메뉴</button>
+      <input id="menu-open" type="checkbox" aria-label="메뉴 열기">
       <ul id="menu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button type="button" id="theme-toggle" aria-pressed="false" hidden>다크 모드</button>
+      <input type="checkbox" id="theme-toggle" aria-label="다크 모드">
     </nav>
   </header>
   <main id="main">
     <section id="hero" aria-labelledby="name">
+      <div class="intro">
       <h1 id="name" lang="en">KANG<br> MIN JI</h1>
       <p lang="en">AI + 2D Compositor</p>
       <p>다양한 이야기를 영상으로 만듭니다.</p>
-      <a href="#projects">View Projects</a>
-      <a href="#contact">Contact Me</a>
+      <div class="actions"><a href="#projects">View Projects</a>
+      <a href="#contact">Contact Me</a></div>
+      </div>
+      <a class="down" href="#about" aria-label="자기소개로 이동"></a>
       <canvas id="hero-effects" aria-hidden="true" hidden></canvas>
       <button type="button" id="pause-effects" hidden>움직임 일시 정지</button>
     </section>
@@ -38,9 +42,9 @@
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">About</h2>
       <svg role="img" aria-label="강민지의 영문 이니셜 KMJ" width="240" height="120" viewBox="0 0 240 120">
-        <ellipse cx="120" cy="60" rx="110" ry="33" transform="rotate(-18 120 60)" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g id="mark"><ellipse cx="120" cy="60" rx="110" ry="33" transform="rotate(-18 120 60)" fill="none" stroke="currentColor" stroke-width="2"/>
         <path fill="none" stroke="currentColor" stroke-width="10" transform="skewX(-12)"
-          d="M60 38V82 M102 38L60 60L102 82 M114 82V40L139 64L164 40V82 M213 38V66Q213 79 199 79H177"/>
+          d="M60 38V82 M102 38L60 60L102 82 M114 82V40L139 64L164 40V82 M213 38V66Q213 79 199 79H177"/></g>
       </svg>
       <p>안녕하세요. 크리에이터 강민지입니다.</p>
       <p>AI와 2D 합성으로 상상 속 장면을 영상에 담고 싶습니다. 반복 작업을 자동화해 장면의 빛과 움직임을 다듬는 데 더 많은 시간을 쓰는 방법에도 관심이 있습니다.</p>
