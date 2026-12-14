@@ -82,7 +82,7 @@ nav input::before { content: '☰'; font: 28px Arial }
   background: var(--bg);
   flex-direction: column;
 }
-#menu-open:checked + #menu, #menu.active { display: flex }
+#menu.active { display: flex }
 
 /* Keep the artwork independent of the readable hero text. */
 #hero {
@@ -95,7 +95,7 @@ nav input::before { content: '☰'; font: 28px Arial }
   justify-content: center;
   padding: 6vh var(--edge) 0;
 }
-#hero::after {
+.scene {
   content: "";
   width: 100vw;
   margin: 1rem calc(-1 * var(--edge)) 0;
@@ -195,7 +195,7 @@ footer small { margin-right: auto }
   #menu { display: flex; position: static; flex-direction: row; background: none; padding: 0; gap: 3vw }
   nav a { font-size: clamp(.8rem,1.35vw,1.45rem) }
   #hero { padding-block: 5rem; min-height: min(85vw,calc(100svh - var(--bar))) }
-  #hero::after {
+  .scene {
     position: absolute;
     inset: 0 0 0 auto;
     width: 55%;
@@ -237,4 +237,28 @@ footer small { margin-right: auto }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important }
+}
+
+header.scrolled { background: var(--bg); box-shadow: 0 3px 16px #0002 }
+#back-to-top {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 2;
+  padding: .6rem 1rem; background: var(--ink); color: var(--bg);
+  border-radius: 2rem; text-decoration: none; font-size: .85rem;
+}
+.intro p:first-of-type { min-height: 1.3em }
+.scene { pointer-events: none }
+@media (max-width: 767px) { .scene { position: relative } }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+#pause-effects {
+  position: absolute; bottom: 1.1rem; right: var(--edge);
+  font: 600 .8rem var(--body); background: var(--bg); color: var(--ink);
+  border: 1px solid; clip-path: none; border-radius: 2rem;
+}
+#pause-effects:hover { background: var(--ink); color: var(--bg) }
+[aria-invalid="true"] { border-color: #d54358 }
+[id$="-error"] { color: #ad1931 }
+[data-theme="dark"] [id$="-error"] { color: #ffa1b4 }
+@media (prefers-reduced-motion: no-preference) {
+  h2, dt, dd, #about svg, #contact label { transition: opacity .55s, transform .55s }
+  .waiting { opacity: 0; transform: translateY(16px) }
 }
