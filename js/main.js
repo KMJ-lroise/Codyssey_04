@@ -60,7 +60,7 @@ if (!reduced.matches) {
       observer.unobserve(target);
     });
   }, { threshold: .2 });
-  document.querySelectorAll('h2, dt, dd, #about img, #contact label').forEach(item => {
+  document.querySelectorAll('h2, .skill-row, #about img, #contact label').forEach(item => {
     item.classList.add('waiting');
     observer.observe(item);
   });

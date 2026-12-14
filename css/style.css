@@ -221,8 +221,8 @@ footer small { margin-right: auto }
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }
-  dl { display: grid; grid-template-columns: 42% 1fr; align-items: baseline }
-  dt, dd { padding: 1.35rem 0; font-size: clamp(1rem,1.6vw,1.6rem) }
+  .skill-row { display: grid; grid-template-columns: 42% 1fr; align-items: baseline }
+  dt, dd { padding: 1.4rem 0; font-size: clamp(1rem,1.6vw,1.6rem) }
   #about img { float: right; width: 33%; margin-left: 6vw }
   #about { display: flow-root }
 }
@@ -259,7 +259,7 @@ header.scrolled { background: var(--bg); box-shadow: 0 3px 16px #0002 }
 [id$="-error"] { color: #ad1931 }
 [data-theme="dark"] [id$="-error"] { color: #ffa1b4 }
 @media (prefers-reduced-motion: no-preference) {
-  h2, dt, dd, #about img, #contact label { transition: opacity .55s, transform .55s }
+  h2, .skill-row, #about img, #contact label { transition: opacity .55s, transform .55s }
   .waiting { opacity: 0; transform: translateY(16px) }
 }
 
@@ -321,9 +321,9 @@ header.scrolled { background: var(--bg); box-shadow: 0 3px 16px #0002 }
 :root { --rule: color-mix(in srgb, var(--ink) 16%, transparent) }
 #about p:first-of-type { font-weight: 700; font-size: clamp(1.2rem,2vw,2rem) }
 #about p { line-height: 1.9 }
-dt { padding-top: 1.4rem; border-top: 1px solid var(--rule) }
-@media (min-width: 768px) {
-  dd { border-top: 1px solid var(--rule); padding-block: 1.4rem }
+.skill-row { border-top: 1px solid var(--rule) }
+@media (max-width: 767px) {
+  dt { padding-top: 1.4rem }
 }
 #project-list article {
   border-radius: .3rem;
