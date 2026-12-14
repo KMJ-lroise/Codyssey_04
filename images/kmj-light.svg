@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120">
+<g id="mark"><ellipse cx="120" cy="60" rx="110" ry="33" transform="rotate(-18 120 60)" fill="none" stroke="#7140d6" stroke-width="2"/>
+        <path fill="none" stroke="#7140d6" stroke-width="10" transform="skewX(-12)"
+          d="M60 38V82 M102 38L60 60L102 82 M114 82V40L139 64L164 40V82 M213 38V66Q213 79 199 79H177"/></g>
+</svg>

@@ -12,6 +12,7 @@ const renderTheme = () => {
   const dark = preference ? preference === 'dark' : systemDark.matches;
   root.dataset.theme = dark ? 'dark' : 'light';
   theme.checked = dark;
+  select('#about img').src = `./images/kmj-${root.dataset.theme}.svg`;
 };
 renderTheme();
 systemDark.addEventListener('change', renderTheme);
@@ -59,7 +60,7 @@ if (!reduced.matches) {
       observer.unobserve(target);
     });
   }, { threshold: .2 });
-  document.querySelectorAll('h2, dt, dd, #about svg, #contact label').forEach(item => {
+  document.querySelectorAll('h2, dt, dd, #about img, #contact label').forEach(item => {
     item.classList.add('waiting');
     observer.observe(item);
   });

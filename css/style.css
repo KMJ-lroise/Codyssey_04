@@ -158,7 +158,7 @@ main > section:not(#hero), footer {
 }
 h2 { font-size: clamp(1.8rem,5vw,6rem); margin: 0 0 .8em }
 h2::before { width: 1em }
-#about svg { width: min(100%,24rem); height: auto; color: var(--accent) }
+#about img { width: min(100%,24rem); height: auto; color: var(--accent) }
 #about p { max-width: 45em; font-size: clamp(1rem,1.5vw,1.4rem) }
 dl { margin: 0 }
 dt, dd { margin: 0; padding-block: .5rem }
@@ -223,7 +223,7 @@ footer small { margin-right: auto }
   }
   dl { display: grid; grid-template-columns: 42% 1fr; align-items: baseline }
   dt, dd { padding: 1.35rem 0; font-size: clamp(1rem,1.6vw,1.6rem) }
-  #about svg { float: right; width: 33%; margin-left: 6vw }
+  #about img { float: right; width: 33%; margin-left: 6vw }
   #about { display: flow-root }
 }
 @media (min-width: 1024px) {
@@ -259,7 +259,7 @@ header.scrolled { background: var(--bg); box-shadow: 0 3px 16px #0002 }
 [id$="-error"] { color: #ad1931 }
 [data-theme="dark"] [id$="-error"] { color: #ffa1b4 }
 @media (prefers-reduced-motion: no-preference) {
-  h2, dt, dd, #about svg, #contact label { transition: opacity .55s, transform .55s }
+  h2, dt, dd, #about img, #contact label { transition: opacity .55s, transform .55s }
   .waiting { opacity: 0; transform: translateY(16px) }
 }
 
@@ -345,7 +345,7 @@ footer { padding-block: 3rem 5rem }
 #about .bio p { line-height: 1.75; margin: 0 0 1em }
 #about .bio p:first-child { text-wrap: balance }
 @media (min-width: 768px) and (max-width: 1023px) {
-  #about svg { width: 23%; margin-left: 4vw }
+  #about img { width: 23%; margin-left: 4vw }
 }
 @media (max-width: 1023px) {
   .bio br { display: none }
