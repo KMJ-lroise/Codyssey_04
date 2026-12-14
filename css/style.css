@@ -262,3 +262,37 @@ header.scrolled { background: var(--bg); box-shadow: 0 3px 16px #0002 }
   h2, dt, dd, #about svg, #contact label { transition: opacity .55s, transform .55s }
   .waiting { opacity: 0; transform: translateY(16px) }
 }
+
+/* GitHub projects */
+#filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 2rem;
+}
+#filters button {
+  font-size: .85rem;
+  text-transform: none;
+  clip-path: none;
+  border-radius: 2rem;
+  padding: .8rem 1.2rem;
+  border: 1px solid;
+  color: var(--ink);
+  background: var(--panel);
+}
+#filters button:is([aria-pressed="true"], :hover) {
+  color: var(--bg);
+  background: var(--ink);
+}
+#project-list article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 1rem;
+  border-top: 3px solid var(--accent);
+}
+#project-list :is(h3, p, time) { grid-column: 1 / -1; margin: 0 }
+.repo-link { font-size: 1.3rem; text-decoration: none }
+.repo-link::after { content: " ↗"; color: var(--accent) }
+.language { color: var(--accent); font-weight: bold }
+#project-list time { font-size: .875rem }
