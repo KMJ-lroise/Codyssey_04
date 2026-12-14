@@ -340,3 +340,13 @@ form [aria-invalid="true"] { border-color: #d54358 }
 [id$="-error"]:empty { margin: 0 }
 #form-status { font-weight: bold }
 footer { padding-block: 3rem 5rem }
+
+#about .bio { display: flow-root; text-wrap: pretty }
+#about .bio p { line-height: 1.75; margin: 0 0 1em }
+#about .bio p:first-child { text-wrap: balance }
+@media (min-width: 768px) and (max-width: 1023px) {
+  #about svg { width: 23%; margin-left: 4vw }
+}
+@media (max-width: 1023px) {
+  .bio br { display: none }
+}

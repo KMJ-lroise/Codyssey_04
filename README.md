@@ -2,8 +2,7 @@
 
 강민지의 영상 합성 관심사와 개발 프로젝트를 소개하는 반응형 웹사이트입니다. 라이트 모드에서는 물방울이 내려오고 다크 모드에서는 불티가 올라옵니다. Projects에서는 GitHub 공개 저장소를 언어별로 탐색할 수 있습니다.
 
-- GitHub Pages 예정 주소 — `https://kmj-lroise.github.io/Codyssey_04/` (활성화 및 확인 대기)
-- [제출 정보](docs/submission.md) · [3분 발표 대본과 코드 해설](docs/presentation.md)
+[Creative Portfolio 웹사이트 열기](https://kmj-lroise.github.io/Codyssey_04/)
 
 ## 사용 기술
 
