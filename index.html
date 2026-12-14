@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./images/icon.svg" type="image/svg+xml">
   <title>Creative Portfolio</title>
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/main.js" defer></script>
@@ -15,7 +16,7 @@
   <header>
     <nav aria-label="주요 메뉴">
       <a href="#hero" aria-label="KMJ 홈"><svg viewBox="0 0 240 120" width="120" height="60" aria-hidden="true"><use href="#mark"/></svg></a>
-      <input id="menu-open" aria-controls="menu" aria-expanded="false" type="checkbox" aria-label="메뉴 열기">
+      <button id="menu-open" aria-controls="menu" aria-expanded="false" type="button" aria-label="메뉴 열기"></button>
       <ul id="menu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -29,7 +30,7 @@
     <section id="hero" aria-labelledby="name">
       <div class="intro">
       <h1 id="name" lang="en">KANG<br> MIN JI</h1>
-      <p lang="en">AI + 2D Compositor</p>
+      <p lang="en"><span class="sr-only">AI + 2D Compositor</span><span aria-hidden="true">AI + 2D Compositor</span></p>
       <p>다양한 이야기를 영상으로 만듭니다.</p>
       <div class="actions"><a href="#projects">View Projects</a>
       <a href="#contact">Contact Me</a></div>

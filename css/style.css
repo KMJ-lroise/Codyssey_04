@@ -56,20 +56,21 @@ nav a, .actions a, button, h1, h2, dt, .intro p:first-of-type {
 }
 nav > a { margin-right: auto }
 nav svg { display: block; width: clamp(88px,10vw,148px); height: auto }
-nav input {
+nav :where(input, #menu-open), button#menu-open {
+  padding: 0; background: transparent; clip-path: none;
   appearance: none;
   margin: 0;
   color: inherit;
-  width: 40px;
+  width: 44px;
   height: 44px;
   cursor: pointer;
   display: grid;
   place-items: center;
 }
-nav input:hover { color: var(--accent) }
-nav input::before { content: '☰'; font: 28px Arial }
+nav :where(input, #menu-open):hover { color: var(--accent) }
+nav :where(input, #menu-open)::before { content: '☰'; font: 28px Arial }
 #menu-open { order: 2 }
-#menu-open:checked::before { content: '×' }
+#menu-open[aria-expanded="true"]::before { content: '×' }
 #theme-toggle::before { content: '☼'; font-size: 34px }
 #theme-toggle:checked::before, [data-theme="dark"] #theme-toggle::before { content: '☾' }
 #menu {
@@ -96,7 +97,6 @@ nav input::before { content: '☰'; font: 28px Arial }
   padding: 6vh var(--edge) 0;
 }
 .scene {
-  content: "";
   width: 100vw;
   margin: 1rem calc(-1 * var(--edge)) 0;
   height: min(100vw,52svh);
@@ -134,7 +134,7 @@ h1 {
   cursor: pointer;
   transition: background .25s, transform .25s;
 }
-.actions a { font-size: 2.85vw; flex: 1; padding-inline: .5em }
+.actions a { font-size: clamp(.66rem,2.85vw,1rem); flex: 1; padding-inline: .5em }
 .actions a + a { position: relative; color: var(--ink) }
 .actions a + a::before {
   content: "";
@@ -144,7 +144,7 @@ h1 {
   clip-path: inherit;
   z-index: -1;
 }
-.actions a:is(:hover,:focus-visible), button:enabled:is(:hover,:focus-visible) {
+.actions a:is(:hover,:focus-visible), button:enabled:not(#menu-open):is(:hover,:focus-visible) {
   background: var(--accent);
   transform: translateY(-3px);
 }
@@ -191,7 +191,7 @@ footer { flex-wrap: wrap }
 footer small { margin-right: auto }
 
 @media (min-width: 768px) {
-  #menu-open { display: none }
+  nav #menu-open { display: none }
   #menu { display: flex; position: static; flex-direction: row; background: none; padding: 0; gap: 3vw }
   nav a { font-size: clamp(.8rem,1.35vw,1.45rem) }
   #hero { padding-block: 5rem; min-height: min(85vw,calc(100svh - var(--bar))) }
@@ -209,7 +209,7 @@ footer small { margin-right: auto }
   .intro { width: 43vw }
   .intro p:first-of-type { font-size: 2.6vw }
   .intro p:last-of-type { font-size: 2.24vw }
-  .actions a { font-size: 1.34vw }
+  .actions a { font-size: max(.76rem,1.34vw) }
   .down {
     display: block;
     position: absolute;
@@ -296,3 +296,47 @@ header.scrolled { background: var(--bg); box-shadow: 0 3px 16px #0002 }
 .repo-link::after { content: " ↗"; color: var(--accent) }
 .language { color: var(--accent); font-weight: bold }
 #project-list time { font-size: .875rem }
+
+/* Keyboard access and touch targets */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+:is(.actions a,button):focus-visible { clip-path: none; outline-offset: 3px }
+.actions a, #filters button, #pause-effects { min-height: 44px }
+.actions a { display: grid; place-items: center }
+#menu { max-height: calc(100dvh - var(--bar)); overflow-y: auto }
+#menu a { display: inline-block; padding: .7rem .3rem }
+#menu a:focus-visible { outline-offset: -3px }
+#menu-open:hover { color: var(--accent) }
+@media (max-width: 767px) {
+  #menu { gap: .4rem; padding-block: .8rem; box-shadow: 0 12px 20px #08062314 }
+  #hero { padding-top: min(5vh, 3rem) }
+  #filters:not([hidden]) { gap: .45rem }
+  #filters button { padding: .65rem .85rem; font-size: .78rem }
+}
+@media (min-width: 768px) {
+  #menu { overflow: visible }
+  #menu a { padding-inline: 0 }
+}
+
+/* Section rhythm and project metadata */
+:root { --rule: color-mix(in srgb, var(--ink) 16%, transparent) }
+#about p:first-of-type { font-weight: 700; font-size: clamp(1.2rem,2vw,2rem) }
+#about p { line-height: 1.9 }
+dt { padding-top: 1.4rem; border-top: 1px solid var(--rule) }
+@media (min-width: 768px) {
+  dd { border-top: 1px solid var(--rule); padding-block: 1.4rem }
+}
+#project-list article {
+  border-radius: .3rem;
+  padding: clamp(1.25rem,2vw,2rem);
+  box-shadow: 0 8px 28px #090e2712;
+}
+#project-list article:hover { box-shadow: 0 12px 36px #8057da38 }
+#project-list time { padding-top: .75rem; border-top: 1px solid var(--rule) }
+#project-list .description { line-height: 1.7 }
+.language { color: var(--ink) }
+.language::before { content: "●"; color: var(--accent); margin-right: .5rem }
+form :is(input,textarea) { border-color: color-mix(in srgb, var(--ink) 48%, transparent); border-radius: .35rem }
+form [aria-invalid="true"] { border-color: #d54358 }
+[id$="-error"]:empty { margin: 0 }
+#form-status { font-weight: bold }
+footer { padding-block: 3rem 5rem }

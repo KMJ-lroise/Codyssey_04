@@ -21,21 +21,21 @@ theme.addEventListener('change', () => {
   try { localStorage.setItem('theme', preference); } catch { /* 현재 탭에서만 유지 */ }
 });
 
-const renderMenu = () => {
-  menu.classList.toggle('active', opener.checked);
-  opener.setAttribute('aria-expanded', String(opener.checked));
-  opener.setAttribute('aria-label', opener.checked ? '메뉴 닫기' : '메뉴 열기');
+const renderMenu = open => {
+  menu.classList.toggle('active', open);
+  opener.setAttribute('aria-expanded', String(open));
+  opener.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
 };
-const closeMenu = () => {
-  opener.checked = false;
-  renderMenu();
-};
-opener.addEventListener('change', renderMenu);
+const closeMenu = () => renderMenu(false);
+opener.addEventListener('click', () => renderMenu(!menu.classList.contains('active')));
 document.addEventListener('click', event => {
-  if (event.target !== opener) closeMenu();
+  if (!opener.contains(event.target)) closeMenu();
+});
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target) && event.target !== opener) closeMenu();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && opener.checked) {
+  if (event.key === 'Escape' && menu.classList.contains('active')) {
     closeMenu();
     opener.focus();
   }
@@ -63,12 +63,13 @@ if (!reduced.matches) {
     item.classList.add('waiting');
     observer.observe(item);
   });
-  const role = select('.intro p');
+  const role = select('.intro p [aria-hidden]');
   const title = role.textContent;
-  role.setAttribute('aria-label', title);
+
   let index = 0;
   role.textContent = '';
   const timer = setInterval(() => {
+    if (reduced.matches) index = title.length - 1;
     role.textContent = title.slice(0, ++index);
     if (index === title.length) clearInterval(timer);
   }, 65);
